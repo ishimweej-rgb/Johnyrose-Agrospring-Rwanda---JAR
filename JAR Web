@@ -1,0 +1,245 @@
+import React from 'react'
+import { motion } from 'framer-motion'
+
+// JAR Website - Single-file React component (UPDATED)
+// TailwindCSS host assumed. Inline styles use JAR brand colors from provided logo.
+
+const BRAND = {
+  darkGreen: '#155724',     // deep jar green (logo matched)
+  mediumGreen: '#2f8a3a',   // mid tone
+  lightGreen: '#c9f0c9',    // accent light
+  warmBrown: '#6b4f23'      // earth tone from logo
+}
+
+export default function JarWebsite() {
+  return (
+    <div style={{background: 'linear-gradient(180deg, #ffffff 0%, #f3fbf5 50%, #eef9ee 100%)'}} className="min-h-screen text-gray-800 antialiased">
+      <header className="w-full max-w-7xl mx-auto p-6 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div style={{backgroundColor: BRAND.darkGreen}} className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg">JAR</div>
+          <div>
+            <h1 className="font-extrabold text-lg tracking-tight">JAR</h1>
+            <p className="text-xs text-gray-600">From Rwanda • Fresh • Farmer-Forward</p>
+          </div>
+        </div>
+        <nav className="hidden md:flex gap-6 items-center text-sm">
+          <a href="#about" className="hover:text-emerald-700">About</a>
+          <a href="#products" className="hover:text-emerald-700">Products</a>
+          <a href="#farmers" className="hover:text-emerald-700">Farmers</a>
+          <a href="#markets" className="hover:text-emerald-700">Markets</a>
+          <a href="#contact" style={{backgroundColor: BRAND.darkGreen}} className="px-4 py-2 text-white rounded-md shadow">Contact</a>
+        </nav>
+      </header>
+
+      <main className="max-w-7xl mx-auto px-6">
+        {/* HERO */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center py-12">
+          <motion.div initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.6 }}>
+            <h2 className="text-4xl md:text-5xl font-extrabold leading-tight">Farmers. Fresh. Forward.</h2>
+            <p className="mt-4 text-gray-700 max-w-xl">We connect Rwandan growers with global markets — premium chilies, French beans, avocados and fresh produce that travel well and taste even better. Farmer-first, planet-aware.</p>
+
+            <div className="mt-6 flex gap-3">
+              <a href="#contact" style={{backgroundColor: BRAND.mediumGreen}} className="inline-flex items-center gap-2 px-5 py-3 text-white rounded-md shadow hover:shadow-lg">Get Started</a>
+              <a href="#products" style={{borderColor: BRAND.mediumGreen, color: BRAND.mediumGreen}} className="inline-flex items-center gap-2 px-5 py-3 border rounded-md">See Produce</a>
+            </div>
+
+            <div className="mt-8 grid grid-cols-3 gap-2 text-xs text-gray-600">
+              <div className="p-3 bg-white rounded-lg shadow-sm">Global Buyers: EU • UAE • UK</div>
+              <div className="p-3 bg-white rounded-lg shadow-sm">Outgrowers: 50–100</div>
+              <div className="p-3 bg-white rounded-lg shadow-sm">Retail & Regional Markets</div>
+            </div>
+          </motion.div>
+
+          <motion.div initial={{ scale: 0.98, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.6 }} className="flex justify-center md:justify-end">
+            <div className="w-full max-w-md relative">
+              <div className="rounded-2xl overflow-hidden shadow-xl border" style={{borderColor: '#e6f4ea'}}>
+                <img src="/images/hero-packhouse.jpg" alt="Packhouse" className="w-full h-72 object-cover" />
+              </div>
+
+              <div className="absolute -bottom-6 left-6 p-4 bg-white rounded-xl shadow-lg flex items-center gap-3">
+                <div className="w-12 h-12 rounded-md" style={{backgroundColor: BRAND.lightGreen, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight:600}}>🍅</div>
+                <div>
+                  <div className="text-sm font-semibold">Pick. Pack. Proud.</div>
+                  <div className="text-xs text-gray-500">Export-grade veggies & farmer payouts.</div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </section>
+
+        {/* About */}
+        <section id="about" className="mt-16 bg-white rounded-2xl p-8 shadow-sm">
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="md:col-span-2">
+              <h3 className="text-2xl font-bold">About JAR</h3>
+              <p className="mt-3 text-gray-700">JAR is an export-focused agribusiness built to lift farmers into global markets. We source fresh chilies, French beans, avocados, tomatoes, eggplants, onions, pineapples, mangoes, passion fruit and bananas from our own farms and a trusted outgrower network. Quality, traceability, and fair pay are at the heart of our operations.</p>
+
+              <div className="mt-6 grid grid-cols-3 gap-3">
+                <div className="p-4 rounded-xl" style={{backgroundColor: '#f1fbf1'}}>
+                  <div className="text-sm font-semibold">Certified Traceability</div>
+                  <div className="text-xs text-gray-500">Batch coding & audit-ready records</div>
+                </div>
+                <div className="p-4 rounded-xl" style={{backgroundColor: '#f1fbf1'}}>
+                  <div className="text-sm font-semibold">Cold Chain Partners</div>
+                  <div className="text-xs text-gray-500">Packhouse & refrigerated logistics</div>
+                </div>
+                <div className="p-4 rounded-xl" style={{backgroundColor: '#f1fbf1'}}>
+                  <div className="text-sm font-semibold">Farmer Support</div>
+                  <div className="text-xs text-gray-500">GAP training & fair contracts</div>
+                </div>
+              </div>
+            </div>
+
+            <aside className="p-6 rounded-xl" style={{backgroundColor: '#f1fbf1'}}>
+              <div className="text-sm font-semibold" style={{color: BRAND.mediumGreen}}>Quick Facts</div>
+              <ul className="mt-3 text-sm text-gray-600 space-y-2">
+                <li>✅ 10 acres own farm (initial)</li>
+                <li>✅ 50–100 outgrowers contracted</li>
+                <li>✅ Retail & regional distribution channels</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        {/* Products */}
+        <section id="products" className="mt-12">
+          <h3 className="text-xl font-bold mb-4">Fresh Produce — Retail Prices & Markets</h3>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <ProductCard name="Chilies (Hot Pepper)" emoji="🌶️" price="RWF 2,000 / kg" market="Kimironko, Kigali Markets; Export: Dubai, UAE" />
+            <ProductCard name="French Beans" emoji="🫘" price="RWF 1,200 / kg" market="Kimironko; Export: EU (Netherlands, UK buyers)" />
+            <ProductCard name="Avocado" emoji="🥑" price="RWF 1,500 / kg" market="Kigali markets; Export: EU, Kenya" />
+            <ProductCard name="Tomatoes" emoji="🍅" price="RWF 1,000 / kg" market="Kimironko, Nyabugogo markets; Local restaurants" />
+            <ProductCard name="Eggplants" emoji="🍆" price="RWF 800 / kg" market="Local markets across Rwanda" />
+            <ProductCard name="Onions" emoji="🧅" price="RWF 1,300 / kg" market="Kimironko; Regional traders (Uganda, DRC)" />
+            <ProductCard name="Pineapple" emoji="🍍" price="RWF 1,200 / kg" market="Kimironko, Nyabugogo; Local retailers" />
+            <ProductCard name="Mango" emoji="🥭" price="RWF 1,800 / kg" market="Kigali City Markets; Regional buyers" />
+            <ProductCard name="Passion Fruit" emoji="💜" price="RWF 2,000 / kg" market="Local processors; Regional juice makers" />
+            <ProductCard name="Banana" emoji="🍌" price="RWF 700 / kg" market="Local markets and street vendors" />
+          </div>
+
+        </section>
+
+        {/* Farmers */}
+        <section id="farmers" className="mt-12 bg-white rounded-2xl p-8 shadow-sm">
+          <h3 className="text-xl font-bold">For Farmers</h3>
+          <p className="mt-2 text-gray-700">We partner with growers and cooperatives to provide certified seedlings, training, input support, and guaranteed offtake. Fair contracts and timely payments keep the farm engine running.</p>
+
+          <div className="mt-6 grid md:grid-cols-3 gap-4">
+            <Benefit title="Training & GAP" desc="On-site training, record keeping & MRL awareness" />
+            <Benefit title="Input Support" desc="Access to quality seeds/seedlings on credit" />
+            <Benefit title="Market Access" desc="Guaranteed offtake and price transparency" />
+          </div>
+        </section>
+
+        {/* Markets & Operations */}
+        <section id="markets" className="mt-12 p-8 rounded-2xl" style={{background: 'linear-gradient(90deg, #f3fbf5 0%, #ffffff 100%)'}}>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div>
+              <h3 className="text-xl font-bold">Markets & Logistics</h3>
+              <p className="mt-2 text-gray-700">We move produce from farm clusters to Kigali packhouses, leverage cold storage in Masaka/Gahanga, and ship via trusted freight partners. Our retail focus includes Kigali city markets and regional cross-border trade.</p>
+
+              <ul className="mt-4 text-sm text-gray-600 space-y-2">
+                <li>• NAEB export facilitation & certification (for export lots)</li>
+                <li>• Phytosanitary & GlobalG.A.P. compliance (where required)</li>
+                <li>• Strong local market channels for second-grade produce</li>
+              </ul>
+            </div>
+
+            <div className="p-4 bg-white rounded-xl shadow-inner">
+              <h4 className="font-semibold">Operational Highlights</h4>
+              <ol className="mt-3 text-sm text-gray-600 list-decimal ml-5 space-y-2">
+                <li>Licensed farm operations and outgrower partnerships</li>
+                <li>Packhouse & cold chain partnerships for export-grade handling</li>
+                <li>Retail distribution into Kigali and regional markets</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        {/* Testimonials / Numbers */}
+        <section className="mt-12 grid md:grid-cols-3 gap-6">
+          <Stat number="50–100" label="Outgrowers" />
+          <Stat number="10+" label="Acres (initial)" />
+          <Stat number="Retail" label="Primary Channel" />
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="mt-12 bg-white rounded-2xl p-8 shadow-sm mb-16">
+          <div className="grid md:grid-cols-2 gap-6">
+            <div>
+              <h3 className="text-xl font-bold">Get in touch</h3>
+              <p className="mt-2 text-gray-700">Want to partner, sell produce, or join our outgrower network? Drop us a note and we’ll reply within 48 hours.</p>
+
+              <div className="mt-4 space-y-3 text-sm">
+                <div>📍 Kigali, Rwanda</div>
+                <div>✉️ hello@jar.rw</div>
+                <div>📞 +250 78 000 0000</div>
+              </div>
+            </div>
+
+            <form className="space-y-3" onSubmit={e => e.preventDefault()}>
+              <input className="w-full p-3 border rounded-md" placeholder="Your name" />
+              <input className="w-full p-3 border rounded-md" placeholder="Email" />
+              <textarea className="w-full p-3 border rounded-md" rows={4} placeholder="Message" />
+              <div className="flex gap-3">
+                <button style={{backgroundColor: BRAND.darkGreen}} className="px-4 py-3 text-white rounded-md">Send message</button>
+                <button className="px-4 py-3 border rounded-md">Call me</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      </main>
+
+      <footer className="w-full border-t py-6 mt-8">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="text-sm text-gray-600">© {new Date().getFullYear()} JAR — From Rwanda to the World</div>
+          <div className="text-sm text-gray-600">Designed with ❤️ for farmers</div>
+        </div>
+      </footer>
+    </div>
+  )
+}
+
+
+// ---------------------- Small UI subcomponents ----------------------
+function ProductCard({ name, emoji, price, market }){
+  return (
+    <article className="p-6 bg-white rounded-2xl shadow hover:shadow-lg transition">
+      <div className="flex items-center gap-4">
+        <div className="text-3xl">{emoji}</div>
+        <div>
+          <h4 className="font-semibold">{name}</h4>
+          <p className="text-sm text-gray-500 mt-1">{market}</p>
+        </div>
+      </div>
+
+      <div className="mt-4">
+        <div className="text-lg font-bold">{price}</div>
+      </div>
+
+      <div className="mt-6 flex gap-2">
+        <button className="px-3 py-2 text-sm border rounded-md">Where to buy</button>
+      </div>
+    </article>
+  )
+}
+
+function Benefit({ title, desc }){
+  return (
+    <div className="p-4 rounded-xl" style={{backgroundColor: '#f1fbf1'}}>
+      <div className="font-semibold">{title}</div>
+      <div className="text-sm text-gray-600 mt-1">{desc}</div>
+    </div>
+  )
+}
+
+function Stat({ number, label }){
+  return (
+    <div className="p-6 bg-white rounded-2xl text-center shadow">
+      <div className="text-3xl font-extrabold" style={{color: BRAND.mediumGreen}}>{number}</div>
+      <div className="text-sm text-gray-600 mt-1">{label}</div>
+    </div>
+  )
+}
